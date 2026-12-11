@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101326">
+<title>Me ajuda a conquistar meu Meta Quest 3S!</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px 15px;display:grid;place-items:center;background:radial-gradient(circle at 15% 5%,#393276,transparent 38%),radial-gradient(circle at 90% 95%,#14506a,transparent 35%),#101326;color:#f8f8ff;font-family:system-ui,Arial,sans-serif}.card{width:min(100%,440px);padding:25px 21px;border:1px solid #ffffff20;border-radius:26px;background:#191c35ef;box-shadow:0 20px 70px #0008;text-align:center}.emoji{font-size:45px}h1{font-size:30px;line-height:1.12;margin:8px 0 12px}.muted{color:#c4c8dd;line-height:1.55}.price{font-size:34px;font-weight:850;margin:8px 0;color:#91f0e4}.panel{margin:18px 0;padding:16px;border-radius:17px;background:#ffffff0b;border:1px solid #ffffff16}.stats{display:flex;justify-content:space-between;gap:12px;text-align:left;margin:10px 0}.stats span{color:#b9bfd7}.stats strong{font-variant-numeric:tabular-nums}.track{height:13px;background:#ffffff1a;border-radius:20px;overflow:hidden;margin:13px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#8b79ff,#5ee5df);border-radius:20px}.small{font-size:12px;color:#aeb5ce}.pixlabel{display:block;text-align:left;color:#c4c8dd;font-size:12px;font-weight:700;margin:17px 0 8px}.pix{padding:14px;border-radius:13px;background:#0d1022;border:1px solid #ffffff24;overflow-wrap:anywhere;font-weight:700;cursor:pointer}.pix:active{background:#24294b}button{width:100%;border:0;border-radius:13px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer;color:#11152b;background:linear-gradient(100deg,#a99aff,#6ce7e1);margin-top:10px}#status{min-height:20px;color:#83f0c2;font-size:13px}.foot{font-size:12px;color:#8991ae;margin-top:18px}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="emoji">🥽</div>
+<div class="small" style="letter-spacing:2px;font-weight:800;color:#aaa5ff">UM SONHO EM REALIDADE VIRTUAL</div>
+<h1>Me ajuda a conquistar meu Meta Quest 3S!</h1>
+<p class="muted">Estou arrecadando dinheiro para realizar meu sonho de ter um <b>Meta Quest 3S</b> e explorar o mundo da realidade virtual. Qualquer contribuição já faz a diferença. Obrigado por apoiar! 💙</p>
+<section class="panel">
+<div class="small">MINHA META</div><div class="price">R$ 3.000,00</div>
+<div class="stats"><span>Já arrecadado</span><strong id="raised">R$ 0,00</strong></div>
+<div class="stats"><span>Falta</span><strong id="left">R$ 3.000,00</strong></div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="small" id="percent">0% da meta alcançada</div>
+</section>
+<span class="pixlabel">CHAVE PIX — TOQUE PARA COPIAR</span>
+<div class="pix" id="pix" role="button" tabindex="0">guilherminolima122@gmail.com　📋</div>
+<button id="copy">Copiar chave Pix</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="muted" style="font-size:13px">Se não puder contribuir, compartilhar a campanha também ajuda muito. Muito obrigado! 💙</p>
+<div class="foot">Contribuição voluntária • Meta: Meta Quest 3S</div>
+</main>
+<script>
+// Atualize estes números somente no painel privado do site ou no código publicado.
+// Para atualização automática e igual para todos os visitantes, conecte um banco de dados.
+const goal = 3000;
+const raised = 0; // Total arrecadado em reais
+const pixKey = "guilherminolima122@gmail.com";
+const money = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const safeRaised = Math.max(0, Math.min(goal, raised));
+document.getElementById('raised').textContent = money(safeRaised);
+document.getElementById('left').textContent = money(goal-safeRaised);
+const progress = safeRaised/goal*100;
+document.getElementById('bar').style.width = progress+'%';
+document.getElementById('percent').textContent = progress.toLocaleString('pt-BR',{maximumFractionDigits:1})+'% da meta alcançada';
+async function copyPix(){
+  const status=document.getElementById('status');
+  try {
+    if(navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(pixKey);
+    else {
+      const field=document.createElement('textarea'); field.value=pixKey;
+      field.style.position='fixed'; field.style.opacity='0'; document.body.appendChild(field);
+      field.select(); const ok=document.execCommand('copy'); field.remove(); if(!ok) throw new Error();
+    }
+    status.textContent='✅ Chave Pix copiada! Agora é só colar no app do seu banco.';
+  } catch(e) { status.textContent='Não foi possível copiar automaticamente. Copie a chave exibida acima.'; }
+}
+document.getElementById('pix').addEventListener('click',copyPix);
+document.getElementById('pix').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();copyPix();}});
+document.getElementById('copy').addEventListener('click',copyPix);
+</script>
+</body>
+</html>
